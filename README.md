@@ -1,4 +1,4 @@
-<!-- Generated from private documentation source. Do not edit directly. Source SHA256: 041e30ff156d7b5965e18f5fe5b2eecf2f4a914e3d24e0a117bf0af01ae6b539 -->
+<!-- Generated from private documentation source. Do not edit directly. Source SHA256: 16ca40e049d3b81353bc4cd536dccaf1f3c8da3026660147a1a7c531a4068cea -->
 
 # gd-playwright
 
@@ -285,19 +285,15 @@ See `LICENSE`.
 
 ## Contributor checks
 
-Install [mise](https://mise.jdx.dev/) and GNU Make, then run:
-
 ```sh
 mise run setup
 mise run build
 mise run test
 ```
 
-`mise.toml` pins SDK versions. `cookbook.toml` declares the addon package and its real tests; the canonical generated Mise task block uses an exact Cookbook revision from `nicodes/cookbook`. Setup installs the pinned editor, export templates and applicable dependencies. Build creates and verifies the closed addon archive; tests run source checks, native assertions, security checks and the declared packaged integration or browser checks. Packaged tests require the current verified build. Test commands do not run setup or rebuild the addon.
+Setup installs the locked editor, Web export templates, and Chromium. The complete test gate verifies native behavior, the installed editor lifecycle, and the difference between ordinary and diagnostic Web exports. It uses the locked Playwright SDK and the pinned Rust companion. Build writes the verified ZIP and the package digests.
 
-`mise run help` lists the available commands. Use `mise run test:lint`, `mise run test:unit`, `mise run test:integration` or `mise run test:security` for an individual group, `mise run fmt` for formatting, and `mise run clean` for declared generated files. Build and test evidence stays in `.artifacts/verification`.
-
-`mise run test:e2e` runs the browser acceptance gate using the caller-local, locked Playwright SDK and pinned Chromium installed by `mise run setup`.
+Use `mise run test:lint`, `mise run test:unit`, `mise run test:integration`, `mise run test:e2e`, or `mise run test:security` for focused checks. `mise run fmt` formats GDScript. `mise run clean` removes declared generated outputs.
 
 ## Finite machine commands
 

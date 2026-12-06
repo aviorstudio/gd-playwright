@@ -5,10 +5,14 @@ if [ "$#" -ne 1 ]; then
     echo "usage: $0 ADDON_ZIP" >&2
     exit 2
 fi
+ROOT_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)
 GODOT="${GODOT_BIN:-godot}"
-ARCHIVE="$1"
+ARCHIVE=$(realpath "$1")
+(cd "$ROOT_DIR" && akros package --verify-addon "$ARCHIVE")
 TEMP=$(mktemp -d)
 trap 'rm -rf "$TEMP"' EXIT
+export XDG_CONFIG_HOME="$TEMP/config"
+export XDG_DATA_HOME="$TEMP/data"
 PROJECT="$TEMP/project"
 ADDON_ID="@aviorstudio_gd-playwright"
 mkdir -p "$PROJECT/addons/$ADDON_ID" "$PROJECT/addons/lifecycle_controller"
@@ -192,4 +196,5 @@ EOF
 rm -rf "$PROJECT/.godot"
 run_editor consumer_owned "PASS gd-playwright package_lifecycle_consumer_owned"
 run_editor consumer_owned_restart "PASS gd-playwright package_lifecycle_consumer_owned_restart"
+(cd "$ROOT_DIR" && akros package --verify-addon "$ARCHIVE" --installed "$PROJECT/addons/$ADDON_ID")
 echo "ASSERTION_REACHED packaged_editor_enable_restart_disable_restart"
