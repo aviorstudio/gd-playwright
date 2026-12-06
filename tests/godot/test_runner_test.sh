@@ -3,8 +3,8 @@ set -euo pipefail
 
 ROOT_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)
 run_suite() {
-    python3 "$TOOLS_ROOT/helpers/godot-test.py" \
-        --binary "${GODOT_BIN:-godot}" --project "${GD_TEST_PROJECT_DIR:-$ROOT_DIR}" \
+    akros godot suite \
+        --project "${GD_TEST_PROJECT_DIR:-$ROOT_DIR}" \
         --directory "$GD_TEST_SCRIPT_DIR" --sentinel-prefix 'PASS gd-playwright' \
         --timeout "${GD_TEST_TIMEOUT_SECONDS:-30}"
 }

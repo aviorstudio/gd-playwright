@@ -5,9 +5,11 @@ if [ "$#" -ne 1 ]; then
     echo "usage: $0 ADDON_ZIP" >&2
     exit 2
 fi
+ROOT_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)
 GODOT="${GODOT_BIN:-godot}"
-PLAYWRIGHT="${PLAYWRIGHT_CLI_BIN:-playwright-cli}"
-ARCHIVE="$1"
+PLAYWRIGHT="${PLAYWRIGHT_CLI_BIN:-$ROOT_DIR/tests/browser/node_modules/.bin/playwright-cli}"
+ARCHIVE=$(realpath "$1")
+(cd "$ROOT_DIR" && akros package --verify-addon "$ARCHIVE")
 OUTPUT_DIR="${GD_WEB_OUTPUT_DIR:-$(mktemp -d)}"
 TEMP="${GD_WEB_TEMP_DIR:-$(mktemp -d)}"
 mkdir -p "$TEMP"
@@ -266,7 +268,8 @@ for _ in $(seq 1 30); do
     sleep 1
 done
 
-"$PLAYWRIGHT" -s="$SESSION" open "http://127.0.0.1:$PORT/ordinary/index.html"
+"$PLAYWRIGHT" -s="$SESSION" open "http://127.0.0.1:$PORT/ordinary/index.html" \
+    --config "$ROOT_DIR/.artifacts/browser-config.json"
 "$PLAYWRIGHT" -s="$SESSION" run-code "async page => { await page.waitForTimeout(2000); if (!await page.locator('canvas').isVisible()) throw new Error('ordinary artifact canvas was not visible'); if (await page.evaluate(() => ['godotElements','godotEvents','godotTestState','__gdPlaywrightOwner'].some(k => window[k] !== undefined))) throw new Error('ordinary artifact exposed bridge globals'); }"
 "$PLAYWRIGHT" -s="$SESSION" screenshot --filename="$OUTPUT_DIR/ordinary.png"
 "$PLAYWRIGHT" -s="$SESSION" goto "http://127.0.0.1:$PORT/diagnostic/index.html"
