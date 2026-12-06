@@ -12,6 +12,7 @@ shellcheck = "0.11.0"
 uv = "0.12.10"
 
 [env]
+XDG_DATA_HOME = "{{ config_root }}/.artifacts/godot-data"
 PLAYWRIGHT_BROWSERS_PATH = "{{ config_root }}/.artifacts/playwright"
 PYTHONDONTWRITEBYTECODE = "1"
 GODOT_VERSION = "4.7.2"

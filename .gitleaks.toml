@@ -1,0 +1,6 @@
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Generated builds and installed SDK files"
+paths = ['(^|/)\.artifacts/', '(^|/)dist/', '(^|/)node_modules/']
