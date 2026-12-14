@@ -1,10 +1,13 @@
 import { execFileSync } from 'node:child_process';
-import { statSync, writeFileSync } from 'node:fs';
+import { readFileSync, statSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 
+const manifest = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8'));
+const pinnedVersion = manifest.dependencies['@playwright/cli'];
 const launcher = fileURLToPath(new URL('./node_modules/.bin/playwright-cli', import.meta.url));
-if (execFileSync(launcher, ['--version'], { encoding: 'utf8' }).trim() !== '0.1.18') {
+const installedVersion = execFileSync(launcher, ['--version'], { encoding: 'utf8' }).trim();
+if (!/^\d+\.\d+\.\d+$/.test(pinnedVersion) || installedVersion !== pinnedVersion) {
     throw new Error('The installed Playwright CLI differs from the fixture pin');
 }
 const executablePath = chromium.executablePath();
