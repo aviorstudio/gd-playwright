@@ -16,3 +16,6 @@ managed = ["nicodes/komizo/*"]
 name = "Godot Addons"
 kind = "package"
 component = "gd-playwright"
+
+[workflows]
+ci = "godot-addon"
