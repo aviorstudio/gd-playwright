@@ -14,6 +14,12 @@ tag_prefix = "gd-v"
 validation_timeout = 30
 evidence_assets = ["gd-package-digests.txt"]
 
+[workflows.security]
+kind = "godot-addon"
+daily_at_utc = "03:27"
+timeout_minutes = 60
+preparation = "mise-locked"
+
 [merge]
 mode = "auto"
 max_group_size = 10
